@@ -7,40 +7,22 @@ import java.nio.file.*;
 
 public class Game {
     static {
-        try {
-        	InputStream in = Game.class.getResourceAsStream("/libcbridge.so");
-        	if (in == null) {
-        		throw new FileNotFoundException("libcbridge.so not found in jar");
-			}
-			Path tmpDir = Files.createTempDirectory("cbridge-");
-			File tmpFile = new File(tmpDir.toFile(), "libcbridge.so");
-			tmpFile.deleteOnExit();
-			try (OutputStream out = new FileOutputStream(tmpFile)) {
-				byte[] buffer = new byte[1024];
-				int bytesRead;
-				while ((bytesRead = in.read(buffer)) != -1) {
-					out.write(buffer, 0, bytesRead);
-				}
-			}
-			System.load(tmpFile.getAbsolutePath());
-		} catch (IOException e) {
-			throw new RuntimeException("failed to load libcbridge");
-		}
+        CBridgeLoader.initialize();
     }
 
     private static native int Game_Init();
     private static native int Game_Run();
     private static native int Game_Shutdown();
-    private native int Game_LoadResources(String filename);
-    private native int Game_SetActiveScene(String id);
-    private native long Game_GetActor(String id);  // Use 'long' for pointers
-    private native long Game_GetAudio(String id);  // Use 'long' for pointers
-    private native long Game_GetMaterial(String id);  // Use 'long' for pointers
-    private native long Game_GetActiveScene();  // Use 'long' for pointers
-    private native int Game_IsKeyPressed(int key);
-    private native int Game_IsMousePressed(char button);
-    private native float Game_FrameDeltaTime();
-    private native Vec2 Game_GetMousePosition();  // Assuming Vec2 is a Java class
+    private static native int Game_LoadResources(String filename);
+    private static native int Game_SetActiveScene(String id);
+    private static native long Game_GetActor(String id);
+    private static native long Game_GetAudio(String id);
+    private static native long Game_GetMaterial(String id);
+    private static native long Game_GetActiveScene();
+    private static native int Game_IsKeyPressed(int key);
+    private static native int Game_IsMousePressed(char button);
+    private static native float Game_FrameDeltaTime();
+    private static native Vec2 Game_GetMousePosition();
 
     public Game() {
         Game_Init();
