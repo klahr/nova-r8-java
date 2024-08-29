@@ -9,8 +9,8 @@ INSTALL_DIR = /usr/lib
 all: $(OUT_LIB)
 
 $(OUT_LIB): $(JAVA_FILES)
-	$(JC) -d bin $(JAVA_FILES)
-	jar cvf nova-r8-lib.jar bin/nova/*.class
+	$(JC) $(JAVA_FILES)
+	jar cvf nova-r8-lib.jar nova/*.class
 
 install: $(OUT_LIB)
 	cp $(OUT_LIB) $(INSTALL_DIR)
