@@ -10,7 +10,7 @@ all: $(OUT_LIB)
 
 $(OUT_LIB): $(JAVA_FILES)
 	$(JC) $(JAVA_FILES)
-	jar cvf nova-r8-lib.jar nova/*.class
+	jar cvf nova-r8-lib.jar nova/*.class -C lib/ .
 
 install: $(OUT_LIB)
 	cp $(OUT_LIB) $(INSTALL_DIR)
