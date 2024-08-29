@@ -7,7 +7,7 @@ public class Actor {
     boolean shared = false;
 
     static {
-        System.loadLibrary("nova-r8");
+        CBridgeLoader.initialize();
     }
 
     private static native int Actor_Rotate(long actor, float angle);

@@ -6,7 +6,10 @@ JAVA_FILES = nova/*.java
 
 INSTALL_DIR = /usr/lib
 
-all: $(OUT_LIB)
+all: cbridge-make $(OUT_LIB)
+
+cbridge-make:
+	$(MAKE) -C cbridge
 
 $(OUT_LIB): $(JAVA_FILES)
 	$(JC) $(JAVA_FILES)

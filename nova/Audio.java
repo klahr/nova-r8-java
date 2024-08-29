@@ -3,10 +3,10 @@
 package nova;
 
 public class Audio {
-    private long _ptr; // Use 'long' to represent a native pointer in Java
+    private long _ptr;
 
     static {
-        System.loadLibrary("nova-r8");
+        CBridgeLoader.initialize();
     }
 
     private static native int Audio_Play(long audio);

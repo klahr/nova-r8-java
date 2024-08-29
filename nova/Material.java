@@ -3,7 +3,7 @@
 package nova;
 
 public class Material {
-    long _ptr; // Use 'long' to represent a native pointer in Java
+    long _ptr;
 
     Material(long ptr) {
         this._ptr = ptr;

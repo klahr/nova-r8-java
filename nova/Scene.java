@@ -6,7 +6,7 @@ public class Scene {
     long _ptr;
 
     static {
-        System.loadLibrary("nova-r8");
+        CBridgeLoader.initialize();
     }
 
     private static native int Scene_AddActor(long scene, long actor);
