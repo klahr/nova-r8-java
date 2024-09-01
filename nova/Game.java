@@ -15,12 +15,12 @@ public class Game {
     private static native int Game_Shutdown();
     private static native int Game_LoadResources(String filename);
     private static native int Game_SetActiveScene(String id);
-    private static native long Game_GetActor(String id);
-    private static native long Game_GetAudio(String id);
+    private static native Actor Game_GetActor(String id);
+    private static native Audio Game_GetAudio(String id);
     private static native long Game_GetMaterial(String id);
     private static native long Game_GetActiveScene();
     private static native int Game_IsKeyPressed(int key);
-    private static native int Game_IsMousePressed(char button);
+    private static native int Game_IsMousePressed(int button);
     private static native float Game_FrameDeltaTime();
     private static native Vec2 Game_GetMousePosition();
 
@@ -47,19 +47,11 @@ public class Game {
     }
 
     public Actor getActor(String id) {
-        long ptr = Game_GetActor(id);
-        if (ptr == 0) {
-            return null;
-        }
-        return new Actor(ptr);
+        return Game_GetActor(id);
     }
 
     public Audio getAudio(String id) {
-        long ptr = Game_GetAudio(id);
-        if (ptr == 0) {
-            return null;
-        }
-        return new Audio(ptr);
+        return Game_GetAudio(id);
     }
 
     public Material getMaterial(String id) {
@@ -78,12 +70,12 @@ public class Game {
         return new Scene(ptr);
     }
 
-    public boolean isKeyPressed(int key) {
-        return Game_IsKeyPressed(key) != 0;
+    public boolean isKeyPressed(Key key) {
+        return Game_IsKeyPressed(key.getValue()) != 0;
     }
 
-    public boolean isMousePressed(char button) {
-        return Game_IsMousePressed(button) != 0;
+    public boolean isMousePressed(Button button) {
+        return Game_IsMousePressed(button.getValue()) != 0;
     }
 
     public float getFrameDeltaTime() {

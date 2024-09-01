@@ -1,16 +1,66 @@
 #include <jni.h>
+#include <stdint.h>
 #include <nova/game.h>
 
 JNIEXPORT jfloat JNICALL Java_nova_Game_Game_1FrameDeltaTime(JNIEnv* env, jclass clazz) {
 	return (jfloat)Game_FrameDeltaTime();
 }
 
+JNIEXPORT jobject JNICALL Java_nova_Game_Game_1GetActiveScene(JNIEnv* env, jclass clazz) {
+	scene_t* scene = Game_GetActiveScene();
+	if (scene == NULL) {
+		return NULL;
+	}
+
+	jlong ptr = (jlong)(intptr_t)scene;
+
+	jclass s = (*env)->FindClass(env, "nova/Scene");
+	jmethodID ctor = (*env)->GetMethodID(env, s, "<init>", "(J)V");
+	jobject obj = (*env)->NewObject(env, s, ctor, ptr);
+
+	return obj;
+}
+
+JNIEXPORT jobject JNICALL Java_nova_Game_Game_1GetActor(JNIEnv* env, jclass clazz, jstring id) {
+	const char* c_id = (*env)->GetStringUTFChars(env, id, 0);
+	actor_t* actor = Game_GetActor(c_id);
+	(*env)->ReleaseStringUTFChars(env, id, c_id);
+	if (actor == NULL) {
+		return NULL;
+	}
+
+	jlong ptr = (jlong)(intptr_t)actor;
+
+	jclass s = (*env)->FindClass(env, "nova/Actor");
+	jmethodID ctor = (*env)->GetMethodID(env, s, "<init>", "(J)V");
+	jobject obj = (*env)->NewObject(env, s, ctor, ptr);
+
+	return obj;
+}
+
+JNIEXPORT jobject JNICALL Java_nova_Game_Game_1GetAudio(JNIEnv* env, jclass clazz, jstring id) {
+	const char* c_id = (*env)->GetStringUTFChars(env, id, 0);
+	audio_t* audio = Game_GetAudio(c_id);
+	(*env)->ReleaseStringUTFChars(env, id, c_id);
+	if (audio == NULL) {
+		return NULL;
+	}
+
+	jlong ptr = (jlong)(intptr_t)audio;
+
+	jclass s = (*env)->FindClass(env, "nova/Audio");
+	jmethodID ctor = (*env)->GetMethodID(env, s, "<init>", "(J)V");
+	jobject obj = (*env)->NewObject(env, s, ctor, ptr);
+
+	return obj;
+}
+
 JNIEXPORT jint JNICALL Java_nova_Game_Game_1IsKeyPressed(JNIEnv* env, jclass clazz, jint key) {
 	return (jint)Game_IsKeyPressed(key);
 }
 
-JNIEXPORT jint JNICALL Java_nova_Game_Game_1IsMousePressed(JNIEnv* env, jclass clazz, jbyte button) {
-	return (jint)Game_IsMousePressed(button);
+JNIEXPORT jint JNICALL Java_nova_Game_Game_1IsMousePressed(JNIEnv* env, jclass clazz, jint button) {
+	return (jint)Game_IsMousePressed((char)button);
 }
 
 JNIEXPORT jint JNICALL Java_nova_Game_Game_1Init(JNIEnv* env, jclass clazz) {

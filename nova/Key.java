@@ -3,9 +3,9 @@
 package nova;
 
 public enum Key {
-    Key_P(112),
-    Key_Q(113),
-    Key_R(114);
+    Key_p(112),
+    Key_q(113),
+    Key_r(114);
 
     private final int value;
 
