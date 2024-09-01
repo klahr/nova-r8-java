@@ -9,7 +9,7 @@ public class Scene {
         CBridgeLoader.initialize();
     }
 
-    private static native int Scene_AddActor(long scene, long actor);
+    private static native void Scene_AddActor(long scene, long actor);
 
     Scene(long ptr) {
         this._ptr = ptr;

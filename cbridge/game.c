@@ -55,6 +55,23 @@ JNIEXPORT jobject JNICALL Java_nova_Game_Game_1GetAudio(JNIEnv* env, jclass claz
 	return obj;
 }
 
+JNIEXPORT jobject JNICALL Java_nova_Game_Game_1GetMaterial(JNIEnv* env, jclass clazz, jstring id) {
+	const char* c_id = (*env)->GetStringUTFChars(env, id, 0);
+	material_t* material = Game_GetMaterial(c_id);
+	(*env)->ReleaseStringUTFChars(env, id, c_id);
+	if (material == NULL) {
+		return NULL;
+	}
+
+	jlong ptr = (jlong)(intptr_t)material;
+
+	jclass m = (*env)->FindClass(env, "nova/Material");
+	jmethodID ctor = (*env)->GetMethodID(env, m, "<init>", "(J)V");
+	jobject obj = (*env)->NewObject(env, m, ctor, ptr);
+
+	return obj;
+}
+
 JNIEXPORT jint JNICALL Java_nova_Game_Game_1IsKeyPressed(JNIEnv* env, jclass clazz, jint key) {
 	return (jint)Game_IsKeyPressed(key);
 }

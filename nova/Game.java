@@ -17,7 +17,7 @@ public class Game {
     private static native int Game_SetActiveScene(String id);
     private static native Actor Game_GetActor(String id);
     private static native Audio Game_GetAudio(String id);
-    private static native long Game_GetMaterial(String id);
+    private static native Material Game_GetMaterial(String id);
     private static native long Game_GetActiveScene();
     private static native int Game_IsKeyPressed(int key);
     private static native int Game_IsMousePressed(int button);
@@ -55,11 +55,7 @@ public class Game {
     }
 
     public Material getMaterial(String id) {
-        long ptr = Game_GetMaterial(id);
-        if (ptr == 0) {
-            return null;
-        }
-        return new Material(ptr);
+        return Game_GetMaterial(id);
     }
 
     public Scene getActiveScene() {

@@ -11,9 +11,9 @@ public class Actor {
     }
 
     private static native int Actor_Rotate(long actor, float angle);
-    private static native int Actor_Init(long actor, String id);
+    private static native void Actor_Init(long actor, String id);
     private static native int Actor_Shutdown(long actor);
-    private static native int Actor_SetSprite(long actor, long material, float width, float height);
+    private static native void Actor_SetSprite(long actor, long material, float width, float height);
     private static native long New_Actor();
     private static native void Free_Actor(long actor);
     private static native void Actor_SetPosition(long actor, float x, float y);

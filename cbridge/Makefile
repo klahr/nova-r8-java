@@ -2,7 +2,7 @@ CC = gcc
 CFLAGS = -shared -fPIC -Wall -I/usr/lib/jvm/java-22-openjdk/include -I/usr/lib/jvm/java-22-openjdk/include/linux
 LDFLAGS = -lnova-r8 -ldl
 OUT_LIB = ../lib/libcbridge.so
-SRC = actor.c audio.c game.c
+SRC = actor.c audio.c game.c scene.c
 
 all: $(OUT_LIB)
 
