@@ -86,7 +86,7 @@ JNIEXPORT jint JNICALL Java_nova_Game_Game_1Init(JNIEnv* env, jclass clazz) {
 
 JNIEXPORT jobject JNICALL Java_nova_Game_Game_1GetMousePosition(JNIEnv* env, jclass clazz) {
 	vec2_t result = Game_GetMousePosition();
-	jclass v = (*env)->FindClass(env, "Vec2");
+	jclass v = (*env)->FindClass(env, "nova/Vec2");
 	jmethodID ctor = (*env)->GetMethodID(env, v, "<init>", "(FF)V");
 	jobject obj = (*env)->NewObject(env, v, ctor, result.x, result.y);
 	return obj;
@@ -94,7 +94,7 @@ JNIEXPORT jobject JNICALL Java_nova_Game_Game_1GetMousePosition(JNIEnv* env, jcl
 
 JNIEXPORT jobject JNICALL Java_nova_Game_Game_1GetScreenResolution(JNIEnv* env, jclass clazz) {
 	vec2_t result = Game_GetScreenResolution();
-	jclass v = (*env)->FindClass(env, "Vec2");
+	jclass v = (*env)->FindClass(env, "nova/Vec2");
 	jmethodID ctor = (*env)->GetMethodID(env, v, "<init>", "(FF)V");
 	jobject obj = (*env)->NewObject(env, v, ctor, result.x, result.y);
 	return obj;
@@ -102,7 +102,7 @@ JNIEXPORT jobject JNICALL Java_nova_Game_Game_1GetScreenResolution(JNIEnv* env, 
 
 JNIEXPORT jobject JNICALL Java_nova_Game_Game_1GetVirtualWindowSize(JNIEnv* env, jclass clazz) {
 	vec2_t result = Game_GetVirtualWindowSize();
-	jclass v = (*env)->FindClass(env, "Vec2");
+	jclass v = (*env)->FindClass(env, "nova/Vec2");
 	jmethodID ctor = (*env)->GetMethodID(env, v, "<init>", "(FF)V");
 	jobject obj = (*env)->NewObject(env, v, ctor, result.x, result.y);
 	return obj;
@@ -110,7 +110,7 @@ JNIEXPORT jobject JNICALL Java_nova_Game_Game_1GetVirtualWindowSize(JNIEnv* env,
 
 JNIEXPORT jobject JNICALL Java_nova_Game_Game_1GetWindowSize(JNIEnv* env, jclass clazz) {
 	vec2_t result = Game_GetWindowSize();
-	jclass v = (*env)->FindClass(env, "Vec2");
+	jclass v = (*env)->FindClass(env, "nova/Vec2");
 	jmethodID ctor = (*env)->GetMethodID(env, v, "<init>", "(FF)V");
 	jobject obj = (*env)->NewObject(env, v, ctor, result.x, result.y);
 	return obj;
