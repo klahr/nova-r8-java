@@ -17,6 +17,7 @@ JNIEXPORT jobject JNICALL Java_nova_Game_Game_1GetActiveScene(JNIEnv* env, jclas
 	jclass s = (*env)->FindClass(env, "nova/Scene");
 	jmethodID ctor = (*env)->GetMethodID(env, s, "<init>", "(J)V");
 	jobject obj = (*env)->NewObject(env, s, ctor, ptr);
+	(*env)->DeleteLocalRef(env, s);
 
 	return obj;
 }
@@ -34,6 +35,7 @@ JNIEXPORT jobject JNICALL Java_nova_Game_Game_1GetActor(JNIEnv* env, jclass claz
 	jclass s = (*env)->FindClass(env, "nova/Actor");
 	jmethodID ctor = (*env)->GetMethodID(env, s, "<init>", "(J)V");
 	jobject obj = (*env)->NewObject(env, s, ctor, ptr);
+	(*env)->DeleteLocalRef(env, s);
 
 	return obj;
 }
@@ -51,6 +53,7 @@ JNIEXPORT jobject JNICALL Java_nova_Game_Game_1GetAudio(JNIEnv* env, jclass claz
 	jclass s = (*env)->FindClass(env, "nova/Audio");
 	jmethodID ctor = (*env)->GetMethodID(env, s, "<init>", "(J)V");
 	jobject obj = (*env)->NewObject(env, s, ctor, ptr);
+	(*env)->DeleteLocalRef(env, s);
 
 	return obj;
 }
@@ -68,6 +71,7 @@ JNIEXPORT jobject JNICALL Java_nova_Game_Game_1GetMaterial(JNIEnv* env, jclass c
 	jclass m = (*env)->FindClass(env, "nova/Material");
 	jmethodID ctor = (*env)->GetMethodID(env, m, "<init>", "(J)V");
 	jobject obj = (*env)->NewObject(env, m, ctor, ptr);
+	(*env)->DeleteLocalRef(env, m);
 
 	return obj;
 }
@@ -89,6 +93,7 @@ JNIEXPORT jobject JNICALL Java_nova_Game_Game_1GetMousePosition(JNIEnv* env, jcl
 	jclass v = (*env)->FindClass(env, "nova/Vec2");
 	jmethodID ctor = (*env)->GetMethodID(env, v, "<init>", "(FF)V");
 	jobject obj = (*env)->NewObject(env, v, ctor, result.x, result.y);
+	(*env)->DeleteLocalRef(env, v);
 	return obj;
 }
 
@@ -97,6 +102,7 @@ JNIEXPORT jobject JNICALL Java_nova_Game_Game_1GetScreenResolution(JNIEnv* env, 
 	jclass v = (*env)->FindClass(env, "nova/Vec2");
 	jmethodID ctor = (*env)->GetMethodID(env, v, "<init>", "(FF)V");
 	jobject obj = (*env)->NewObject(env, v, ctor, result.x, result.y);
+	(*env)->DeleteLocalRef(env, v);
 	return obj;
 }
 
@@ -105,6 +111,7 @@ JNIEXPORT jobject JNICALL Java_nova_Game_Game_1GetVirtualWindowSize(JNIEnv* env,
 	jclass v = (*env)->FindClass(env, "nova/Vec2");
 	jmethodID ctor = (*env)->GetMethodID(env, v, "<init>", "(FF)V");
 	jobject obj = (*env)->NewObject(env, v, ctor, result.x, result.y);
+	(*env)->DeleteLocalRef(env, v);
 	return obj;
 }
 
@@ -113,6 +120,7 @@ JNIEXPORT jobject JNICALL Java_nova_Game_Game_1GetWindowSize(JNIEnv* env, jclass
 	jclass v = (*env)->FindClass(env, "nova/Vec2");
 	jmethodID ctor = (*env)->GetMethodID(env, v, "<init>", "(FF)V");
 	jobject obj = (*env)->NewObject(env, v, ctor, result.x, result.y);
+	(*env)->DeleteLocalRef(env, v);
 	return obj;
 }
 
