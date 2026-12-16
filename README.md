@@ -15,7 +15,7 @@ This library comprises Java bindings for the [Nova r8][nova-r8] game engine.
 1. Adhere to the installation guidelines for installing the essential [Nova r8][nova-r8] library.
 2. Clone this repository and compile it make.
 ```bash
-$ git clone git@git.sr.ht:~klahr/nova-r8-java
+$ git clone git@github.com:klahr/nova-r8-java
 $ cd nova-r8-java
 $ make
 $ sudo make install
@@ -52,9 +52,9 @@ $ java -Djava.library.path=/usr/lib -cp /usr/lib/nova-r8-lib.jar:. Main
 Refer to the [Nova r8][nova-r8] project for comprehensive references.
 
 ## Maintainers
-[~klahr](https://sr.ht/~klahr)
+[~klahr](https://github.com/klahr)
 
 ## Contributing
 We enthusiastically encourage and welcome contributions.
 
-[nova-r8]: https://git.sr.ht/~klahr/nova-r8
+[nova-r8]: https://github.com/klahr/nova-r8
